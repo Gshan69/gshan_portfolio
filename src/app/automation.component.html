@@ -1,0 +1,16 @@
+<div class="experiment-panel automation-experiment">
+<div class="micro">EXPERIMENT 01 / CLOUD COMPUTING</div>
+
+<p class="automation-intro">Explore a cloud workload simulation. Change the traffic scenario and watch the sample node loads and routing recommendation update.</p>
+<div class="automation-panel">
+ <div class="automation-toolbar"><div><div class="micro">WORKLOAD MONITOR</div><h3>Cloud load balancing</h3></div>
+ <button class="outline" (click)="toggle()" [attr.aria-pressed]="running()">{{running()?'Ⅱ Pause feed':'▷ Resume feed'}}</button></div>
+ <div class="filters" aria-label="Traffic scenario">@for (s of scenarios;track s){<button [class.selected]="scenario()===s" [attr.aria-pressed]="scenario()===s" (click)="select(s)">{{s}}</button>}</div>
+ <div class="node-list">@for (n of nodes();track n.name){
+  <div class="node-row"><div class="node-label"><span><i></i>{{n.name}}</span><strong>{{n.load}}%</strong></div><div class="load-track"><div [style.width.%]="n.load"></div></div></div>
+ }</div>
+ <div class="automation-stats"><div><span class="micro">SAMPLE LOAD</span><strong>{{total()}} <small>units</small></strong></div><div><span class="micro">NEXT ROUTE</span><strong>{{route()}}</strong></div><div><span class="micro">FEED</span><strong>{{running()?'Running':'Paused'}}</strong></div></div>
+ <p class="simulation-note">Illustrative local simulation · no external cloud services connected</p>
+</div>
+</div>
+

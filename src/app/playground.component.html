@@ -1,0 +1,38 @@
+<section class="section playground" id="playground">
+<div class="eyebrow"><span class="pulse"></span> 05 / INTERACTIVE PLAYGROUND</div>
+<div class="section-heading"><h2>Playground<span>.</span></h2><span class="sim-label">3 EXPERIMENTS</span></div>
+<p class="playground-intro">Small interactive experiments inspired by my cloud and machine learning projects. Adjust the inputs and see the results immediately.</p>
+<div class="experiment-tabs" aria-label="Choose an experiment">
+ @for (e of experiments;track e;let i=$index){<button [class.selected]="current()===i" [attr.aria-pressed]="current()===i" (click)="current.set(i)"><small>0{{i+1}}</small>{{e}}</button>}
+</div>
+@switch(current()){
+ @case(0){<app-automation/>}
+ @case(1){
+  <div class="experiment-panel digit-experiment">
+   <div><div class="micro">EXPERIMENT 02 / COMPUTER VISION</div><h3>Pixel recognition</h3>
+   <p>Select a digit, edit individual pixels, or add noise. This demo compares the grid with three stored patterns.</p>
+   <div class="filters">@for(d of ['0','1','7'];track d){<button [class.selected]="digit()===d" (click)="chooseDigit(d)">Digit {{d}}</button>}</div>
+   <div class="experiment-actions"><button class="outline" (click)="noise()">Add noise</button><button class="outline" (click)="chooseDigit(digit())">Reset</button></div>
+   <div class="experiment-result"><span class="micro">CLOSEST PATTERN</span><strong>{{match().label}}</strong><span>{{match().score}}% pixel agreement</span></div>
+   </div>
+   <div class="pixel-board" aria-label="Editable digit pixels">@for (i of cells;track i){
+    <button [class.lit]="pixels()[i]" [attr.aria-label]="'Pixel '+(i+1)" [attr.aria-pressed]="pixels()[i]" (click)="togglePixel(i)"></button>
+   }</div>
+  </div>
+ }
+ @case(2){
+  <div class="experiment-panel">
+   <div class="micro">EXPERIMENT 03 / DATA ANALYSIS</div><h3>Score threshold</h3>
+   <p>Adjust the cutoff to see which sample scores fall above the threshold.</p>
+   <label class="range-label" for="threshold">Threshold <strong>{{threshold()}}</strong></label>
+   <input id="threshold" type="range" min="0" max="100" [value]="threshold()" (input)="setThreshold($event)">
+   <div class="score-chart" aria-label="Sample score chart">
+    @for (n of scores;track $index){<div class="score-column"><div class="score-bar" [class.flagged]="n>=threshold()" [style.height.%]="n"><span>{{n}}</span></div></div>}
+    <div class="threshold-line" [style.bottom.%]="threshold()"></div>
+   </div>
+   <div class="experiment-result"><span class="micro">ABOVE CUTOFF</span><strong>{{flagged()}} / {{scores.length}}</strong><span>Sample scores at or above threshold</span></div>
+  </div>
+ }
+}
+<p class="simulation-note">Browser-based demonstrations · sample data</p>
+</section>
