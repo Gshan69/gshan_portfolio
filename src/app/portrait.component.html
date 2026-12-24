@@ -1,8 +1,8 @@
 <button #frame class="portrait-frame" type="button" [class.rendered]="rendered()" [attr.aria-expanded]="greeting()" aria-label="Gauri Shankar Hazarika portrait — show or hide greeting" (pointermove)="move($event)" (pointerleave)="leave()" (pointercancel)="leave()" (click)="greet()" (keydown.escape)="greeting.set(false)">
-<img #photo src="gauri-profile.jpeg" alt="" fetchpriority="high" (load)="prepare()">
+<img #photo src="gauri-home-cutout.png" alt="" fetchpriority="high" (load)="prepare()">
 <canvas #surface aria-hidden="true"></canvas>
 <span class="portrait-color" aria-hidden="true"></span>
-<span class="portrait-hint" aria-hidden="true">Click to say hello ↗</span>
+<span class="portrait-hint" aria-hidden="true">Click to say hello</span>
 </button>
 @if(greeting()){
 <div class="greeting-card" role="status"><span class="greeting-kicker">A NOTE FROM GAURI</span><strong>Hello, I’m Gauri.</strong><p>Curious minds make great projects. Let’s build something meaningful together.</p><button type="button" (click)="greeting.set(false)">Close ×</button></div>

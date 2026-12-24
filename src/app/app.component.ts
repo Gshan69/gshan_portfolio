@@ -10,8 +10,16 @@ import { PROJECTS, Project } from './projects';
 })
 export class AppComponent implements OnDestroy {
   readonly cover=signal(true);
+  readonly menuOpen=signal(false);
+  readonly menuItems=[
+    {id:'home',label:'Home'},{id:'about',label:'About'},{id:'work',label:'Projects'},
+    {id:'details',label:'Details'},{id:'playground',label:'Playground'},{id:'contact',label:'Contact'}
+  ];
   readonly entering=signal(false);
   @ViewChild('mainContent') mainContent?:ElementRef<HTMLElement>;
+  @ViewChild('menuButton') menuButton?:ElementRef<HTMLButtonElement>;
+  @ViewChild('menuPanel') menuPanel?:ElementRef<HTMLElement>;
+  private menuKey=(event:KeyboardEvent)=>{if(event.key==='Escape'&&this.menuOpen())this.closeMenu();};
   private coverTimer?:ReturnType<typeof setTimeout>;
   coverMove(event:PointerEvent){
     if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -34,6 +42,24 @@ export class AppComponent implements OnDestroy {
         if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
       });
     },delay);
+  }
+  readonly contactStatus=signal('');
+  composeEmail(event:Event){
+    event.preventDefault();
+    const form=event.currentTarget as HTMLFormElement;
+    if(!form.reportValidity())return;
+    const data=new FormData(form);
+    const name=String(data.get('name')||'').trim();
+    const email=String(data.get('email')||'').trim();
+    const message=String(data.get('message')||'').trim();
+    const subject=encodeURIComponent('Portfolio enquiry from '+name);
+    const body=encodeURIComponent(message+'\n\n'+name+'\n'+email);
+    this.contactStatus.set('Your email app should open with a draft. You can also email me directly.');
+    window.location.href='mailto:gaurishankarhazarika611@gmail.com?subject='+subject+'&body='+body;
+  }
+  async copyEmail(){
+    try{await navigator.clipboard.writeText('gaurishankarhazarika611@gmail.com');this.contactStatus.set('Email address copied.');}
+    catch{this.contactStatus.set('Email: gaurishankarhazarika611@gmail.com');}
   }
   readonly projects=PROJECTS;
   readonly selected=signal(0);
@@ -98,6 +124,7 @@ export class AppComponent implements OnDestroy {
       const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.motion.set(!reduced);this.auto.set(!reduced);
       this.updateClock();this.clockTimer=setInterval(()=>this.updateClock(),1000);
+      window.addEventListener('keydown',this.menuKey);
       window.addEventListener('scroll',this.scrollHandler,{passive:true});
       document.addEventListener('visibilitychange',this.visibility);
       this.restartAuto();this.scrollHandler();
@@ -110,6 +137,24 @@ export class AppComponent implements OnDestroy {
   }
   selectProject(i:number){this.selected.set(i);this.restartAuto();}
   toggleAuto(){this.auto.update(v=>!v);this.restartAuto();}
+  toggleMenu(){
+    if(this.menuOpen()){this.closeMenu();return;}
+    this.menuOpen.set(true);
+    requestAnimationFrame(()=>this.menuPanel?.nativeElement.querySelector<HTMLAnchorElement>('a')?.focus());
+  }
+  closeMenu(){
+    if(!this.menuOpen())return;
+    this.menuOpen.set(false);
+    requestAnimationFrame(()=>this.menuButton?.nativeElement.focus());
+  }
+  trapMenuFocus(event:KeyboardEvent){
+    if(event.key!=='Tab')return;
+    const links=[...(this.menuPanel?.nativeElement.querySelectorAll<HTMLAnchorElement>('a')??[])];
+    if(!links.length)return;
+    const first=links[0],last=links[links.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
   tilt(event:PointerEvent){
     if(!this.motion()||!matchMedia("(pointer:fine)").matches)return;
     const el=event.currentTarget as HTMLElement,r=el.getBoundingClientRect();
@@ -124,6 +169,7 @@ export class AppComponent implements OnDestroy {
     if(this.coverTimer)clearTimeout(this.coverTimer);
     if(this.timer)clearInterval(this.timer);if(this.clockTimer)clearInterval(this.clockTimer);
     window.removeEventListener('scroll',this.scrollHandler);document.removeEventListener('visibilitychange',this.visibility);
+    window.removeEventListener('keydown',this.menuKey);
   }
 }
 

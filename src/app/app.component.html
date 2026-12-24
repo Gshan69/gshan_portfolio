@@ -5,28 +5,33 @@
 <div class="cover-center">
 <div class="cover-emblem pixel-emblem">
 <svg viewBox="0 0 160 160" aria-hidden="true"><circle class="emblem-outer" cx="80" cy="80" r="73"/><circle class="emblem-dash" cx="80" cy="80" r="64"/><circle class="emblem-point" cx="80" cy="7" r="3"/></svg>
-<img class="cover-pixel-photo" src="gauri-pixel-portrait.png" alt="Black and white pixel portrait of Gauri Shankar Hazarika" fetchpriority="high">
+<img class="cover-pixel-photo" src="gauri-cover-pixels.png" alt="Black and white pixel portrait of Gauri Shankar Hazarika" fetchpriority="high">
 </div>
 <div class="cover-kicker"><i></i> CLOUD & SOFTWARE ENGINEERING</div>
 <h1>Gauri Shankar <em>Hazarika</em></h1>
 <p>Portfolio · Cloud & Software Engineering</p>
-<button class="cover-enter" type="button" (click)="enterCover()" [disabled]="entering()">Enter portfolio <span aria-hidden="true">↗</span></button>
+<button class="cover-enter" type="button" (click)="enterCover()" [disabled]="entering()">Enter portfolio</button>
 </div>
 <div class="cover-bottom"><span>INTERACTIVE PORTFOLIO</span><span>GSH / 2027</span></div>
 </section>
 }
-<div class="site" [class.paused]="!motion()" [class.site-hidden]="cover() && !entering()" [attr.inert]="cover() && !entering() ? '' : null">
+<div class="site" [class.paused]="!motion()" [class.menu-is-open]="menuOpen()" [class.site-hidden]="cover() && !entering()" [attr.inert]="cover() && !entering() ? '' : null">
 <div class="progress" [style.width.%]="progress()"></div>
 <header class="header">
 <a class="brand" href="#home" aria-label="Gauri Shankar Hazarika home"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 36 12v16L20 37 4 28V12Z M4 12l16 9 16-9 M20 21v16 M12 16l8-5 8 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>GSH <small>PORTFOLIO</small></span></a>
-<nav aria-label="Main navigation">
-@for (item of [{id:'home',label:'Home'},{id:'about',label:'About'},{id:'work',label:'Projects'},{id:'details',label:'Details'},{id:'playground',label:'Playground'},{id:'contact',label:'Contact'}]; track item.id) {
-<a [href]="'#'+item.id" [class.current]="active()===item.id">{{item.label}}</a>
-}
-</nav>
-<a class="header-cta" href="mailto:gaurishankarhazarika611@gmail.com">Get in touch <span>↗</span></a>
+<button #menuButton class="menu-toggle" type="button" [class.open]="menuOpen()" [attr.aria-expanded]="menuOpen()" aria-controls="site-menu" [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'" (click)="toggleMenu()"><span></span><span></span><span></span></button>
+<a class="header-cta" href="#contact">Get in touch</a>
 </header>
-<main #mainContent tabindex="-1">
+<div class="menu-screen" [class.open]="menuOpen()" [attr.aria-hidden]="!menuOpen()" [attr.inert]="!menuOpen() ? '' : null" (click)="closeMenu()">
+<nav #menuPanel id="site-menu" class="menu-panel" aria-label="Portfolio sections" (click)="$event.stopPropagation()" (keydown)="trapMenuFocus($event)">
+<div class="menu-heading"><span class="eyebrow"><i class="pulse"></i> NAVIGATION</span><span class="micro">GSH / 2026</span></div>
+@for (item of menuItems;track item.id;let i=$index){
+<a [href]="'#'+item.id" [class.current]="active()===item.id" (click)="closeMenu()"><span class="menu-number">0{{i+1}}</span><span class="menu-label">{{item.label}}</span><span class="menu-status">{{active()===item.id?'VIEWING':'OPEN SECTION'}}</span></a>
+}
+<div class="menu-footer"><span>Gauri Shankar Hazarika</span><span>Cloud & Software Engineering</span></div>
+</nav>
+</div>
+<main #mainContent tabindex="-1" [attr.inert]="menuOpen() ? '' : null">
 <section class="hero" id="home">
 <div class="portrait-stage">
 <div class="portrait-halo" aria-hidden="true"></div>
@@ -40,7 +45,7 @@
 <div class="eyebrow"><span class="pulse"></span> CLOUD & SOFTWARE ENGINEERING</div>
 <h1>Gauri Shankar<br><em>Hazarika.</em></h1>
 <p>Pursuing final-year B.Tech in Computer Science & Engineering, 8th semester, with a specialization in Cloud Computing.</p>
-<div class="actions"><a class="primary" href="#work">Explore projects <span>↗</span></a><a class="secondary" href="#about">About me <span>↓</span></a><a class="resume-link" href="gauri-shankar-hazarika-resume.pdf" download>Résumé ↓</a></div>
+<div class="actions"><a class="primary" href="#work">Explore projects </a><a class="secondary" href="#about">About me </a><a class="resume-link" href="gauri-shankar-hazarika-resume.pdf" download>Résumé</a></div>
 <div class="hero-facts"><div><strong>08</strong><span>SEMESTER</span></div><div><strong>2027</strong><span>EXPECTED GRAD</span></div><div><strong>Cloud</strong><span>SPECIALIZATION</span></div></div>
 </div>
 <div class="scene-caption"><span>01 / 01</span> PROFILE PORTRAIT</div>
@@ -48,7 +53,7 @@
 <button (click)="toggleMotion()" [attr.aria-pressed]="!motion()">{{motion() ? 'Ⅱ Pause motion' : '▷ Play motion'}}</button>
 
 </div>
-<div class="hero-footer"><a href="#work"><span class="down">↓</span> SCROLL TO EXPLORE</a><span>GSH / PORTFOLIO</span></div>
+<div class="hero-footer"><a href="#work"><span class="down"></span> SCROLL TO EXPLORE</a><span>GSH / PORTFOLIO</span></div>
 </section>
 <section class="section about-section" id="about">
 <div class="eyebrow"><span class="pulse"></span> 02 / ABOUT</div><h2>About me<span>.</span></h2>
@@ -56,13 +61,13 @@
 <p>I’m pursuing my B.Tech at Alliance University in the 8th semester. My interests span the software stack, from building web interfaces to understanding how distributed systems allocate resources.</p>
 <p>My academic work has given me opportunities to explore machine learning through handwritten digit recognition and transaction anomaly analysis. I’ve also worked on a campus lost-and-found portal and a context-aware cloud load-balancing framework.</p>
 <p>I enjoy working through a problem from its inputs and constraints to a working implementation. I use programming exercises and hands-on projects to strengthen my understanding of algorithms, development tools and cloud platforms.</p>
-<div class="about-actions"><a class="secondary" href="#details">Education & toolkit <span>↓</span></a><a class="secondary" href="https://github.com/Gshan69" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div></div>
+<div class="about-actions"><a class="secondary" href="#details">Education & toolkit </a><a class="secondary" href="https://github.com/Gshan69" target="_blank" rel="noopener noreferrer">GitHub </a></div></div>
 <div class="about-note"><div class="micro">CURRENT FOCUS</div><h3>Cloud computing</h3><p>Final-year B.Tech · 8th semester<br>Alliance University</p><div class="focus-list"><span>Distributed systems</span><span>Web applications</span><span>Machine learning</span></div></div></div>
 </section>
 <section class="section spotlight" id="work" aria-label="Live project spotlight">
 <div class="section-heading"><div><div class="eyebrow"><span class="pulse"></span> LIVE SPOTLIGHT</div><h2>Project spotlight<span>.</span></h2></div><button class="outline" (click)="toggleAuto()" [attr.aria-pressed]="auto()">{{auto() ? 'Ⅱ Pause rotation' : '▷ Auto rotate'}}</button></div>
 <div class="spotlight-bento"><div class="spotlight-panel">
-<div class="spotlight-copy"><div class="micro">0{{selected()+1}} / 0{{projects.length}} · {{featured().category}}</div><h3>{{featured().title}}</h3><p>{{featured().summary}}</p><button class="primary" (click)="openProject(featured())">Project details <span>↗</span></button>
+<div class="spotlight-copy"><div class="micro">0{{selected()+1}} / 0{{projects.length}} · {{featured().category}}</div><h3>{{featured().title}}</h3><p>{{featured().summary}}</p><button class="primary" (click)="openProject(featured())">Project details </button>
 </div>
 <div class="art-stage" [class]="'art-stage '+featured().art" aria-hidden="true"><app-project-art [art]="featured().art"/></div>
 </div><div class="spotlight-picker" aria-label="Choose spotlight project">@for(p of projects;track p.title;let i=$index){<button [class.selected]="selected()===i" [attr.aria-pressed]="selected()===i" (click)="selectProject(i)"><small>0{{i+1}}</small><span>{{p.title}}</span></button>}</div></div>
@@ -73,7 +78,7 @@
 <div class="project-grid">
 @for (p of visibleProjects(); track p.title) {
 <article class="project"><button class="project-visual" [class]="'project-visual '+p.art" (pointermove)="tilt($event)" (pointerleave)="untilt($event)" (click)="openProject(p)" [attr.aria-label]="'View '+p.title"><app-project-art [art]="p.art"/><span class="visual-tag">{{p.category}}</span></button>
-<div class="project-title"><div><h3>{{p.title}}</h3><p>{{p.subtitle}}</p></div><button class="circle" (click)="openProject(p)" [attr.aria-label]="'Details for '+p.title">↗</button></div></article>
+<div class="project-title"><div><h3>{{p.title}}</h3><p>{{p.subtitle}}</p></div><button class="circle" (click)="openProject(p)" [attr.aria-label]="'Details for '+p.title"></button></div></article>
 }
 </div>
 </section>
@@ -107,16 +112,27 @@
 </section>
 <app-playground/>
 <section class="section contact" id="contact"><div class="contact-rings" aria-hidden="true"></div><div class="eyebrow"><span class="pulse"></span> 06 / CONTACT</div><h2>Let’s connect<span>.</span></h2>
-<a class="primary" href="mailto:gaurishankarhazarika611@gmail.com">Email me <span>↗</span></a>
-<div class="contact-links"><a href="tel:+916002176867">+91 6002176867</a><a href="https://github.com/Gshan69" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/gshanhazarika6140" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+<div class="contact-layout"><div><p class="contact-intro">Have a project, an opportunity or a question? Write a message below to prepare an email.</p>
+<a class="primary" href="mailto:gaurishankarhazarika611@gmail.com">Email me </a>
+<button type="button" class="copy-email" (click)="copyEmail()">Copy email address</button></div>
+<form class="contact-form" (submit)="composeEmail($event)">
+<label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Message<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+<button class="primary" type="submit">Open email draft </button>
+<p class="form-note" role="status">{{contactStatus() || 'Opens your email app with the message filled in.'}}</p>
+</form></div>
+<div class="contact-links"><a href="tel:+916002176867">+91 6002176867</a><a href="https://github.com/Gshan69" target="_blank" rel="noopener noreferrer">GitHub </a><a href="https://www.linkedin.com/in/gshanhazarika6140" target="_blank" rel="noopener noreferrer">LinkedIn </a></div>
 </section>
 </main>
-<footer><span>© Gauri Shankar Hazarika</span><span class="micro">IST {{clock()}}</span><a href="#home">Back to top ↑</a></footer>
+<footer [attr.inert]="menuOpen() ? '' : null"><span>© Gauri Shankar Hazarika</span><span class="micro">IST {{clock()}}</span><a href="#home">Back to top </a></footer>
 <dialog #projectDialog class="dialog" (click)="$event.target === projectDialog && closeProject()">
 @if (detail(); as p) {
 <div class="dialog-inner"><button class="circle close" (click)="closeProject()" aria-label="Close project">×</button><div class="eyebrow"><span class="pulse"></span> PROJECT OVERVIEW / {{p.category}}</div><h2>{{p.title}}<span>.</span></h2><p>{{p.description}}</p><div class="skills">@for (s of p.stack; track s){<span>{{s}}</span>}</div></div>
 }
 </dialog>
 </div>
+
+
 
 
